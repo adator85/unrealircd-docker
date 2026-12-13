@@ -31,13 +31,16 @@ Create a `volumes` folder in the same location as your `compose.yml` and add the
 ```yaml
 services:
   unrealircd:
-    image: unrealircd:latest
+    image: adator85/unrealircd:latest
     container_name: ircd-server
     restart: unless-stopped
+
     ports:
-      - "6667:6667"
-      - "6697:6697"
+      - "6667:6667"   # Port IRC standard
+      - "6697:6697"   # Port IRC avec SSL/TLS
+
     volumes:
+      # Montage des dossiers locaux pour modification et persistance
       - ./volumes/conf:/home/ircd/unrealircd/conf
       - ./volumes/data:/home/ircd/unrealircd/data
       - ./volumes/cache:/home/ircd/unrealircd/cache
