@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-ARG ALPINE_VERSION=3.24.1
+ARG ALPINE_IMAGE=latest
 ARG UNREALIRCD_VERSION=6.2.8
 ARG UNREALIRCD_USER=ircd
 ARG UNREALIRCD_UID=1000
@@ -13,13 +13,17 @@ ARG DOCKERFILE_SOURCE="https://github.com/adator85/unrealircd-docker"
 # -------------------------
 # Build stage
 # -------------------------
-FROM alpine:${ALPINE_VERSION} AS builder
+FROM alpine:${ALPINE_IMAGE} AS builder
 
+ARG ALPINE_IMAGE
 ARG UNREALIRCD_VERSION
 ARG UNREALIRCD_USER
 ARG UNREALIRCD_UID
 ARG UNREALIRCD_GID
 ARG UNREALIRCD_INSTALL_DIR
+
+RUN apk update \
+    && apk upgrade
 
 RUN apk add --no-cache build-base openssl-dev openssl wget \
     && addgroup -S -g "${UNREALIRCD_GID}" "${UNREALIRCD_USER}" \
@@ -72,21 +76,25 @@ RUN rm -rf \
 # -------------------------
 # Runtime stage
 # -------------------------
-FROM alpine:${ALPINE_VERSION} AS runtime
+FROM alpine:${ALPINE_IMAGE} AS runtime
 
 ARG MAINTAINER
 ARG DOCKERFILE_SOURCE
-ARG ALPINE_VERSION
+ARG ALPINE_IMAGE
 ARG UNREALIRCD_VERSION
 ARG UNREALIRCD_USER
 ARG UNREALIRCD_UID
 ARG UNREALIRCD_GID
 ARG UNREALIRCD_INSTALL_DIR
 
+
 LABEL maintainer="${MAINTAINER}"
-LABEL os_version="Alpine: ${ALPINE_VERSION}"
+LABEL os_version="Alpine: ${ALPINE_IMAGE}"
 LABEL unrealircd_version="UnrealIRCd-v${UNREALIRCD_VERSION}"
 LABEL dockerfile_source="${DOCKERFILE_SOURCE}"
+
+RUN apk update \
+    && apk upgrade
 
 RUN apk add --no-cache openssl su-exec \
     && addgroup -S -g "${UNREALIRCD_GID}" "${UNREALIRCD_USER}" \
