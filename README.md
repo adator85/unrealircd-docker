@@ -9,7 +9,6 @@ Source: [github.com/adator85/unrealircd-docker](https://github.com/adator85/unre
 ```
 Unrealircd-docker/
 ├── compose.yml
-├── Dockerfile
 └── volumes/                             (auto-generated)
     ├── conf/                            (auto-generated)
     ├── data/                            (auto-generated)
@@ -40,7 +39,6 @@ services:
       - "6697:6697"   # Port IRC avec SSL/TLS
 
     volumes:
-      # Montage des dossiers locaux pour modification et persistance
       - ./volumes/conf:/home/ircd/unrealircd/conf
       - ./volumes/data:/home/ircd/unrealircd/data
       - ./volumes/cache:/home/ircd/unrealircd/cache
